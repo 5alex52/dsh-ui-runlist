@@ -54,6 +54,18 @@ jobs:
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Pack the release tarball
+        if: steps.guard.outputs.published == 'false'
+        run: npm pack
+
+      - name: Keep the tarball as an artifact
+        if: steps.guard.outputs.published == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-ui-runlist-${{ github.ref_name }}
+          path: dsh-ui-runlist-*.tgz
+          if-no-files-found: error
+
       - name: Publish with provenance (trusted publishing)
         if: steps.guard.outputs.published == 'false' && env.NPM_TOKEN == ''
         run: |

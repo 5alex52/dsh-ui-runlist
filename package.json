@@ -1,6 +1,6 @@
 {
   "name": "dsh-ui-runlist",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sidebar running-Sessions list for DeepSeek Harness: the Sessions with work in flight or a pending human answer, as reference links above the sidebar foot.",
   "icon": "./icon.svg",
   "type": "module",

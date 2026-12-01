@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1 — 2026-12-02
+
+- A row's elapsed time no longer opens against the instant of the previous
+  mount when its Session starts after the list was first drawn: the tick
+  refreshes the instant as soon as a clock appears.
+- English plugin metadata reads like the other locales instead of repeating the
+  package id.
+- CI fails when the committed `lib/` artifacts drift from `src/`, and inspects
+  the npm tarball on every run.
+- The publish workflow keeps the built tarball as a downloadable artifact, so a
+  release that stops at the npm handshake still produces the package.
+
 ## 0.1.0 — 2026-12-02
 
 First public release.

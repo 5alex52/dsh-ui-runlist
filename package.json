@@ -1,0 +1,93 @@
+{
+  "name": "dsh-ui-runlist",
+  "version": "0.1.0",
+  "description": "Sidebar running-Sessions list for DeepSeek Harness: the Sessions with work in flight or a pending human answer, as reference links above the sidebar foot.",
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.ru.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/rows.test.ts test/timer.test.ts test/section.test.tsx && node --test test/plugin.test.mjs",
+    "prepublishOnly": "npm run build && npm test",
+    "release": "npm test && npm run build && npm publish --access public"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-alpha.2 <0.3.0-0"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-web",
+    "cordis",
+    "cordis-plugin",
+    "sidebar",
+    "sessions",
+    "running-sessions",
+    "in-progress",
+    "navigation",
+    "web-ui"
+  ],
+  "license": "MIT",
+  "author": "5alex52",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/5alex52/dsh-ui-runlist.git"
+  },
+  "homepage": "https://github.com/5alex52/dsh-ui-runlist#readme",
+  "bugs": {
+    "url": "https://github.com/5alex52/dsh-ui-runlist/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ],
+      "platform": "web"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-alpha.2 <0.3.0-0"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.28.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

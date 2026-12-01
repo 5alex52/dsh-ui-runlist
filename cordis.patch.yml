@@ -1,0 +1,5 @@
+# dsh-ui-runlist bundle layer: one web-client row. The browser half renders the
+# sidebar's running-Sessions section; the Host half is an inert Loader row.
+- insert:
+    - id: ui-runlist
+      name: "dsh-ui-runlist"

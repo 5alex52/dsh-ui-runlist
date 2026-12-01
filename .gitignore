@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+coverage/
+*.tgz
+.harness/
+.env
+.env.*
+.credentials.yaml
+*.pem
+*.key
+.npm-cache/

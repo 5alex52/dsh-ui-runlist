@@ -1,8 +1,12 @@
 # dsh-ui-runlist
 
 [![npm](https://img.shields.io/npm/v/dsh-ui-runlist?cacheSeconds=3600)](https://www.npmjs.com/package/dsh-ui-runlist)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-ui-runlist?cacheSeconds=3600)](https://www.npmjs.com/package/dsh-ui-runlist)
 [![license](https://img.shields.io/github/license/5alex52/dsh-ui-runlist)](LICENSE)
 [![ci](https://github.com/5alex52/dsh-ui-runlist/actions/workflows/ci.yml/badge.svg)](https://github.com/5alex52/dsh-ui-runlist/actions/workflows/ci.yml)
+[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.2.2--alpha.2%20%3C0.3.0-4B5563)](https://github.com/deepseek-ai/deepseek-harness)
+[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
+
 
 A **running-Sessions list** for the DeepSeek Harness sidebar: every Session with work in flight or a pending human answer, as reference links in one place above the sidebar foot. The Session keeps its own row in the session browser; the section adds a second link and moves nothing when you click it.
 

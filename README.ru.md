@@ -1,8 +1,12 @@
 # dsh-ui-runlist
 
 [![npm](https://img.shields.io/npm/v/dsh-ui-runlist?cacheSeconds=3600)](https://www.npmjs.com/package/dsh-ui-runlist)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-ui-runlist?cacheSeconds=3600)](https://www.npmjs.com/package/dsh-ui-runlist)
 [![license](https://img.shields.io/github/license/5alex52/dsh-ui-runlist)](LICENSE)
 [![ci](https://github.com/5alex52/dsh-ui-runlist/actions/workflows/ci.yml/badge.svg)](https://github.com/5alex52/dsh-ui-runlist/actions/workflows/ci.yml)
+[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.2.2--alpha.2%20%3C0.3.0-4B5563)](https://github.com/deepseek-ai/deepseek-harness)
+[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
+
 
 **Список сессий «В работе»** для сайдбара DeepSeek Harness: все сессии, в которых прямо сейчас идёт работа или которые ждут ответа человека, — плоским списком ссылок над подвалом сайдбара. Сессия остаётся в своей папке в браузере сессий, а секция добавляет вторую ссылку и ничего не перемещает.
 

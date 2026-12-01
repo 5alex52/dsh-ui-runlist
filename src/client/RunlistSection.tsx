@@ -46,6 +46,10 @@ export function RunlistSection(props: RunlistSectionProps) {
     // A list with no tree clock has nothing to advance; the local tick only
     // carries the open interval between Host publications.
     if (clocks.size === 0) return
+    // The first tick is a second away and the state still holds the instant of
+    // the last mount: refresh it now, so a clock that appeared after the
+    // previous tick is not read against a stale instant.
+    setNow(Date.now())
     const timer = setInterval(() => { setNow(Date.now()) }, TICK_MS)
     return () => { clearInterval(timer) }
   }, [clocks])

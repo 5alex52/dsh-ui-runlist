@@ -1,5 +1,6 @@
 {
   "meta": {
-    "title": "ui-runlist"
+    "title": "In-progress list",
+    "description": "Lists in the sidebar the sessions that are running or waiting for an answer."
   }
 }

@@ -5,8 +5,9 @@
 ### Added
 
 - A screenshot at the top of both READMEs (`assets/running-sessions.png`),
-  shipped in the tarball: the list open above the foot with two Sessions in
-  flight and their elapsed time.
+  shipped in the tarball and declared in `screenshots.json` for the plugin
+  storefront: the list open above the foot with two Sessions in flight and
+  their elapsed time.
 
 ## 0.2.1 — 2026-12-06
 

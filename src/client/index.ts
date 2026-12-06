@@ -13,7 +13,6 @@
  */
 import { RunlistFooter } from './RunlistFooter.tsx'
 import type { RunlistInjected } from './contract.ts'
-import { createRunlistStore } from './stores.ts'
 import { en, ja, es, fr, de, ru, pt, NS, zh } from './locales.ts'
 
 /** One registered slot entry as this plugin needs it. */
@@ -57,14 +56,12 @@ export const FOOTER_SEAT = 'sidebar.footer.action'
  */
 export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-runlist: dictionaries')
-  const runlistStore = createRunlistStore()
   const { slots } = ctx
 
   ctx.effect(() => slots.inject(FOOTER_SEAT, () => slots.register({
     name: FOOTER_SEAT,
     id: 'ui-runlist',
     locale: NS,
-    store: runlistStore,
     inject: (): RunlistInjected => ({
       openSession: (sessionId) => { ctx.uiWorkspace.openSession(sessionId) },
     }),

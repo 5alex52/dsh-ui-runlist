@@ -2,17 +2,7 @@
  * Props of the sidebar footer-action occupant. The registrant's inject face
  * contributes the navigation callback; every read rides a framework hook.
  */
-import type { createRunlistStore } from './stores.ts'
 import type { SessionId, SessionListState, SessionStatus, Translate } from './types.ts'
-
-type StoreHandle = ReturnType<typeof createRunlistStore>
-type StoreInstance = StoreHandle['create'] extends (...args: never[]) => infer I ? I : never
-
-/** Snapshot the store seat hands the component. */
-export type RunlistStoreView = StoreInstance extends { getSnapshot(): infer T } ? T : never
-
-/** Baked write set the store seat hands the component. */
-export type RunlistStoreActions = StoreInstance extends { actions: infer A } ? A : never
 
 /** Injected share of the running list. */
 export interface RunlistInjected {
@@ -34,8 +24,4 @@ export interface RunlistFooterProps extends RunlistInjected {
   useSessions: <S>(select: (state: SessionListState) => S) => S
   /** Framework hook over the unified Session status snapshot. */
   useSessionStatus: <S>(select: (state: ReadonlyMap<SessionId, SessionStatus>) => S) => S
-  /** Framework hook over the declared store instance. */
-  useStore: <S>(select: (state: RunlistStoreView) => S) => S
-  /** Baked store write set. */
-  readonly actions: RunlistStoreActions
 }

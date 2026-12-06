@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.2.1 — 2026-12-06
+
+The list now actually opens, and the surface is finished.
+
+- **Fixed: the surface opened with its list hidden.** The footer trigger still
+  called the old section's fold action, so every open flipped the persisted
+  `collapsed` flag and the body rendered `hidden` — the foot row worked, but
+  the list behind it never appeared. The fold store, its module dependency, and
+  the leftover chevron are gone; opening the trigger always shows the rows.
+- The trigger is drawn only while the list has rows, matching the README and
+  the old section; with nothing running the foot stays empty.
+- The surface is clamped to the viewport with an 8px margin, so a narrow window
+  or a moved sidebar cannot push it off-screen; it re-places on resize and on
+  the wide/rail toggle, and caps at `min(60vh, 520px)`.
+- Keyboard support: Arrow Down on the trigger opens the list and focuses the
+  first row; Arrow Up/Down, Home, and End move between rows; Escape closes and
+  returns focus to the trigger. A pointer outside still closes without
+  stealing focus.
+- The surface rises and fades in over 160ms, and does not animate under
+  `prefers-reduced-motion`.
+- The elapsed-time tick runs only while the surface is open instead of for the
+  lifetime of the footer row.
+- **The trigger now belongs to the foot.** It borrows the panel rows'
+  geometry — 32px tall, 12px radius, the same 3px paint inset and 9px text
+  padding — so its glyph lands on the sidebar's icon axis instead of 6px to
+  the left, and the foot no longer holds one row 10px taller than its
+  neighbours. In the rail the same box keeps the 12px corner of the collapsed
+  panel rows instead of turning into a circle.
+- **The list is inset once, not twice.** The header and the rows now agree on
+  a 12px text inset, so the header count shares its right edge with the
+  elapsed-time column; the reserved scrollbar gutter that pushed the two
+  apart is gone.
+- Rows ask for `font-family: inherit`; without it a `<button>` fell back to
+  the browser's default face inside the host's UI font.
+- **A waiting row gives its trailing slot to the label.** *Waiting for you*
+  now owns that slot and the running clock is drawn only for a row that is
+  still running, which also gives the truncated title more room.
+- **The state ring reads at a glance.** A quarter arc over a faint track, on
+  a 1.1s turn, replaces the breathing dash that a still frame could mistake
+  for an empty radio; the header gained a hairline divider, the surface enters
+  over 160ms on a stronger curve, and the surface falls back to a plain
+  shadow when the host does not carry the elevation token.
+- Added tests for placement, surface markup, footer trigger states, the
+  waiting row dropping its clock, and the bundle no longer requiring a store
+  module.
+
 ## 0.2.0 — 2026-12-02
 
 The list now mounts on every shipped DSH, not just a locally built one.

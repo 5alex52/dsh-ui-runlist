@@ -15,7 +15,7 @@ const pkg = JSON.parse(readFileSync(`${root}/package.json`, 'utf8'))
 const css = readFileSync(`${root}/src/client/styles.css`, 'utf8')
 
 /** Modules the shell seeds in its frozen module table; the bundle requires them. */
-const EXTERNALS = ['react', 'react/jsx-runtime', 'react-dom', '@deepseek-ai/dsh-client-store']
+const EXTERNALS = ['react', 'react/jsx-runtime', 'react-dom']
 
 mkdirSync(`${root}/lib`, { recursive: true })
 

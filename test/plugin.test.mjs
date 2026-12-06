@@ -46,26 +46,11 @@ function boot(overrides = {}) {
   return { registrations, styles }
 }
 
-/** The one shared module the bundle requires, with the shape the renderer supplies. */
-function storeModule() {
-  return {
-    defineStore: (decl) => ({
-      spec: decl,
-      create: () => ({
-        getSnapshot: () => decl.init(),
-        subscribe: () => () => {},
-        actions: { toggle: () => {} },
-      }),
-    }),
-  }
-}
-
 /** Evaluate the registered bundle factory against the platform modules. */
 function bundleModule(registrations) {
   return registrations[0].factory((spec) => {
     if (spec === 'react') return react
     if (spec === 'react/jsx-runtime') return jsxRuntime
-    if (spec === '@deepseek-ai/dsh-client-store') return storeModule()
     throw new Error(`unexpected require: ${spec}`)
   })
 }
@@ -116,7 +101,9 @@ describe('committed client bundle', () => {
     assert.equal(registration[1].name, 'sidebar.footer.action')
     assert.equal(registration[1].id, 'ui-runlist')
     assert.equal(registration[1].locale, 'runlist')
-    assert.equal(typeof registration[1].store.create, 'function')
+    // The list keeps no view state of its own: the old fold store hid the
+    // body on open, so the registration must not declare one.
+    assert.equal('store' in registration[1], false)
     assert.equal(typeof registration[2], 'function')
 
     registration[1].inject().openSession('session-1')

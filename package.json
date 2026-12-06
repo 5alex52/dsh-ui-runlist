@@ -1,6 +1,6 @@
 {
   "name": "dsh-ui-runlist",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Sidebar running-Sessions list for DeepSeek Harness: the Sessions with work in flight or a pending human answer, behind one footer trigger in the sidebar foot.",
   "icon": "./icon.svg",
   "type": "module",
@@ -28,7 +28,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/rows.test.ts test/timer.test.ts && node --test test/plugin.test.mjs",
+    "test": "node --import tsx --test test/rows.test.ts test/timer.test.ts test/layout.test.ts test/surface.test.tsx test/footer.test.tsx && node --test test/plugin.test.mjs",
     "prepublishOnly": "npm run build && npm test",
     "release": "npm test && npm run build && npm publish --access public"
   },

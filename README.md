@@ -37,9 +37,10 @@ Restart `dsh web` (or reload the page). No settings page and no configuration: t
 - **Only Sessions you can act on**: root Sessions that are running or that hold a pending interaction (a tool confirmation, a question, any domain request). Subagent children and blank New Session placeholders stay out, so the count matches what a person can act on.
 - **Pending first, then running**, each group ordered by title and then by identity. The order never follows a timestamp, so a redraw cannot reshuffle rows under the pointer.
 - **State at a glance**: the spinning ring marks work in flight, the amber dot and the *Waiting for you* label mark an answer the Session needs.
-- **The count where you pass by**: the foot row shows the running count next to the label, so the sidebar answers "is anything running?" without opening anything. In the collapsed rail the row is a single icon.
-- **A surface, not a squeezer**: clicking the row opens the list above the trigger; Escape or a click outside closes it, and an empty list closes itself. The surface caps at `60vh` and scrolls inside itself; past 50 rows the list draws the first 50 and one `N more` line.
-- **Optional time**: when `dsh-session-timer` is loaded, each row shows the elapsed active time of its Session tree. Without that plugin the rows simply have no time.
+- **The count where you pass by**: the foot row shows the running count next to the label, so the sidebar answers "is anything running?" without opening anything. The row is drawn only while the list has rows; in the collapsed rail it is a single icon.
+- **A surface, not a squeezer**: clicking the row opens the list above the trigger, clamped to the viewport with an 8px margin, so a narrow window or a moved sidebar cannot cut it off. Escape or a click outside closes it, and an empty list closes itself. The surface caps at `min(60vh, 520px)` and scrolls inside itself; past 50 rows the list draws the first 50 and one `N more` line.
+- **Keyboard**: Arrow Down on the trigger opens the list and focuses the first row; Arrow Up/Down, Home, and End move between rows; Escape closes the list and returns focus to the trigger.
+- **Optional time**: when `dsh-session-timer` is loaded, a running row shows the elapsed active time of its Session tree; a row that waits for you gives that slot to the *Waiting for you* label instead. Without that plugin the rows simply have no time.
 
 Clicking a row opens its Session in the main column and closes the surface. Those are the only interactions; the plugin never moves, groups, or archives a Session.
 
@@ -48,7 +49,6 @@ Clicking a row opens its Session in the main column and closes the surface. Thos
 | Symptom | Cause / fix |
 | --- | --- |
 | No trigger row in the sidebar foot | Either no root Session is running or waiting — the plugin draws nothing until there is something to show — or the plugin is not loaded in this profile: `dsh plugin --profile web list`. |
-| The trigger is there but the list is empty | The row opened before any Session started; it closes itself on an empty list. Open it again once the count is above zero. |
 | A running Session is missing | It is a subagent child or a blank New Session placeholder; both are intentionally excluded. |
 | The same Session appears twice | Expected: the browser row plus the reference link in this section. |
 | No time next to a row | `dsh-session-timer` is not installed or not loaded in this profile. |

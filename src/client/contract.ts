@@ -1,5 +1,5 @@
 /**
- * Props of the sidebar running-Sessions section. The registrant's inject face
+ * Props of the sidebar footer-action occupant. The registrant's inject face
  * contributes the navigation callback; every read rides a framework hook.
  */
 import type { createRunlistStore } from './stores.ts'
@@ -24,12 +24,10 @@ export interface RunlistInjected {
   openSession: (sessionId: SessionId) => void
 }
 
-/** Full props of the running-Sessions section. */
-export interface RunlistSectionProps extends RunlistInjected {
+/** Full props of the footer occupant. */
+export interface RunlistFooterProps extends RunlistInjected {
   /** Owner column state: wide content versus the 56px rail. */
   readonly wide: boolean
-  /** Ensure the sidebar is visible; unused by this section, kept by the seat. */
-  readonly expandSidebar: () => void
   /** Locale seat of the `runlist` namespace. */
   readonly t: Translate
   /** Framework hook over the Session list snapshot. */

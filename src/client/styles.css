@@ -1,57 +1,128 @@
-/* Running-Sessions seat occupant: a header with the count and a scrolling body
-   of Session references. The section never grows — the sidebar keeps the
-   browser's height — and the body caps itself against the viewport, because
-   the seat is an auto-height flex item where a percentage cap cannot resolve.
-   Injected once by lib/client.js under the id dsh-ui-runlist-style. */
-.dsh-runlist-section {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding-top: 4px;
-  /* Cancel the shell's wide inset so the nested scrollbar sits at the sidebar
-     edge, as the browser's list does; rows restore the inset themselves. */
-  margin-right: calc(-1 * var(--dsh-sidebar-inline-padding, 8px));
-}
-
-.dsh-runlist-header {
-  flex: none;
+/* Footer-action occupant: one trigger row in the sidebar foot that opens the
+   running-Sessions list in an anchored surface. The surface is fixed because
+   the sidebar clips overflow; its left/bottom offsets are measured from the
+   trigger before paint. Injected once by lib/client.js under the id
+   dsh-ui-runlist-style. */
+.dsh-runlist-layer {
   display: flex;
   align-items: center;
-  gap: var(--dsh-sidebar-label-gap, 6px);
   width: 100%;
-  height: 32px;
-  box-sizing: border-box;
-  padding: 0 var(--dsh-sidebar-row-padding, 12px);
+}
+
+.dsh-runlist-layer-rail {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+}
+
+.dsh-runlist-trigger-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.dsh-runlist-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 4px);
+  height: 42px;
+  margin: 0 -2px;
+  padding: 0 10px 0 8px;
   border: none;
-  border-radius: var(--dsw-radius-md, 8px);
+  border-radius: 12px;
   background: transparent;
+  color: var(--dsw-alias-label-primary, inherit);
+  font-family: inherit;
+  font-size: 14px;
   cursor: pointer;
-  text-align: left;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--dsw-alias-label-tertiary, inherit);
 }
 
 @media (hover: hover) {
-  .dsh-runlist-header:hover {
-    color: var(--dsw-alias-label-secondary, inherit);
+  .dsh-runlist-trigger:hover {
+    background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.12));
   }
 }
 
-.dsh-runlist-header:focus-visible,
+.dsh-runlist-trigger[aria-expanded='true'] {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.12));
+}
+
+.dsh-runlist-trigger:focus-visible,
 .dsh-runlist-row:focus-visible {
   outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, currentColor);
   outline-offset: -2px;
 }
 
-.dsh-runlist-chevron {
-  flex: none;
-  color: inherit;
-  transition: transform 120ms var(--ds-ease-in-out, ease);
+.dsh-runlist-trigger-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.dsh-runlist-chevron-open {
-  transform: rotate(90deg);
+.dsh-runlist-trigger-count {
+  flex: none;
+  margin-left: auto;
+  color: var(--dsw-alias-label-tertiary, inherit);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dsh-runlist-layer-rail .dsh-runlist-trigger {
+  justify-content: center;
+  gap: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+/* The triggered surface: fixed so the sidebar's overflow clip cannot cut it. */
+.dsh-runlist-surface {
+  position: fixed;
+  isolation: isolate;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  max-height: 60vh;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
+  box-shadow: var(--dsw-elevation-prominent);
+  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+}
+
+.dsh-runlist-surface::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--dsw-specific-menu);
+  backdrop-filter: var(--dsw-menu-backdrop-filter);
+  content: '';
+  pointer-events: none;
+}
+
+.dsh-runlist-surface-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--dsh-sidebar-label-gap, 6px);
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary, inherit);
 }
 
 .dsh-runlist-heading {
@@ -64,19 +135,21 @@
 .dsh-runlist-count {
   flex: none;
   margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-tertiary, inherit);
 }
-
 .dsh-runlist-body {
-  flex: none;
-  max-height: min(45vh, 420px);
+  flex: 1;
+  min-height: 0;
+  max-height: none;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   display: flex;
   flex-direction: column;
-  padding-right: var(--dsh-sidebar-inline-padding, 8px);
-  padding-bottom: 4px;
+  padding: 0 12px 12px;
 }
 
 .dsh-runlist-body[hidden] {

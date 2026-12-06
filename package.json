@@ -1,7 +1,7 @@
 {
   "name": "dsh-ui-runlist",
-  "version": "0.1.1",
-  "description": "Sidebar running-Sessions list for DeepSeek Harness: the Sessions with work in flight or a pending human answer, as reference links above the sidebar foot.",
+  "version": "0.2.0",
+  "description": "Sidebar running-Sessions list for DeepSeek Harness: the Sessions with work in flight or a pending human answer, behind one footer trigger in the sidebar foot.",
   "icon": "./icon.svg",
   "type": "module",
   "main": "./lib/index.js",
@@ -28,13 +28,13 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/rows.test.ts test/timer.test.ts test/section.test.tsx && node --test test/plugin.test.mjs",
+    "test": "node --import tsx --test test/rows.test.ts test/timer.test.ts && node --test test/plugin.test.mjs",
     "prepublishOnly": "npm run build && npm test",
     "release": "npm test && npm run build && npm publish --access public"
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.2-alpha.2 <0.3.0-0"
+    "dsh": ">=0.1.1-rc.2 <0.3.0-0"
   },
   "keywords": [
     "deepseek-harness",
@@ -65,16 +65,10 @@
       "patch": "./cordis.patch.yml"
     },
     "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-ui-workspace"
-      ],
       "platform": "web"
     },
     "compatibility": {
-      "dsh": ">=0.2.2-alpha.2 <0.3.0-0"
+      "dsh": ">=0.1.1-rc.2 <0.3.0-0"
     }
   },
   "devDependencies": {

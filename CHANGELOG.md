@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.2.0 — 2026-12-02
+
+The list now mounts on every shipped DSH, not just a locally built one.
+
+- **Moved from `sidebar.running` to `sidebar.footer.action`.** The old seat
+  exists only in a local `ui-sidebar` source tree: the published npm package
+  (`0.2.2-rc.5`) and the desktop application (`0.1.1-rc.2`) both ship a
+  `lib/client.js` that never declares it, so the plugin registered into a seat
+  that was never created and rendered nothing — with no error to show for it.
+  The footer seat is declared by every shipped sidebar.
+- The section became a trigger row plus a surface. The foot holds one row with
+  the running count; clicking it opens the list above the trigger, and Escape
+  or a click outside closes it. An empty list closes the surface by itself.
+- The count is on the trigger, so the sidebar answers "is anything running?"
+  without opening anything. In the collapsed rail the row is one icon.
+- The regression test asserts the injected seat is one every shipped
+  `ui-sidebar` declares, so a future re-seat cannot silently mount nowhere.
+- `engines.dsh` widened to `>=0.1.1-rc.2 <0.3.0-0`, matching the releases the
+  footer seat is present in.
+
+## 0.1.2 — unreleased (superseded by 0.2.0)
+
+- A build whose served sidebar bundle declares no `sidebar.running` seat now
+  says so once in the browser console after two seconds, instead of waiting
+  silently with no section and no explanation.
+- The message names the usual cause — a source tree that declares the seat but
+  ships an older `lib/client.js` — and points at the rebuild command in the
+  README's Troubleshooting table.
+- The report is skipped on renderers without a declaration probe, where an
+  absent seat and a late declaration are indistinguishable.
+
 ## 0.1.1 — 2026-12-02
 
 - A row's elapsed time no longer opens against the instant of the previous

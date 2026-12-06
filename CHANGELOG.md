@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- A screenshot at the top of both READMEs (`assets/running-sessions.png`),
+  shipped in the tarball: the list open above the foot with two Sessions in
+  flight and their elapsed time.
+
 ## 0.2.1 — 2026-12-06
 
 The list now actually opens, and the surface is finished.

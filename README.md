@@ -10,6 +10,8 @@
 
 A **running-Sessions list** for the DeepSeek Harness sidebar: every Session with work in flight or a pending human answer, behind one trigger row in the sidebar foot. The Session keeps its own row in the session browser; the list adds a second link and moves nothing when you click it.
 
+![The running-Sessions list above the sidebar foot: two Sessions in flight, each with its elapsed time](assets/running-sessions.png)
+
 ## Requirements
 
 - **A shipped DSH.** The plugin occupies `sidebar.footer.action`, a seat every released `ui-sidebar` declares — both the npm package and the desktop application. (An earlier version bound `sidebar.running`, which exists only in some local source trees; see 0.2.0 in the changelog.)

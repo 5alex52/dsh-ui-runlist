@@ -4,7 +4,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ui-runlist?cacheSeconds=3600)](https://www.npmjs.com/package/dsh-ui-runlist)
 [![license](https://img.shields.io/github/license/5alex52/dsh-ui-runlist)](LICENSE)
 [![ci](https://github.com/5alex52/dsh-ui-runlist/actions/workflows/ci.yml/badge.svg)](https://github.com/5alex52/dsh-ui-runlist/actions/workflows/ci.yml)
-[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.1.1--rc.2%20%3C0.3.0-4B5563)](https://github.com/deepseek-ai/deepseek-harness)
+[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.3.0--rc.1%20%3C0.4.0-4B5563)](https://github.com/deepseek-ai/deepseek-harness)
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
 
 
@@ -16,7 +16,7 @@
 
 - **Любой выпущенный DSH.** Плагин занимает `sidebar.footer.action` — слот, который объявляет каждый выпущенный `ui-sidebar`, и в npm-пакете, и в десктопном приложении. (В версии 0.1.x он занимал `sidebar.running`, а этот слот есть только в некоторых локальных деревьях исходников; см. 0.2.0 в changelog.)
 - Node.js 22 или новее.
-- DSH `>=0.1.1-rc.2 <0.3.0-0` (`engines.dsh`; менеджер плагинов проверяет это при установке).
+- DSH `>=0.3.0-rc.1 <0.4.0` (`engines.dsh`; менеджер плагинов проверяет это при установке).
 - Опционально: [`dsh-session-timer`](https://www.npmjs.com/package/dsh-session-timer) для времени в строке.
 
 ## Установка

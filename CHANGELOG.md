@@ -9,6 +9,22 @@
   storefront: the list open above the foot with two Sessions in flight and
   their elapsed time.
 
+## 0.2.2 — 2026-12-14
+
+DSH 0.3 support.
+
+- `engines.dsh` is now `^0.3.0-rc.1`. The old `>=0.1.1-rc.2 <0.3.0-0` range
+  made the plugin manager skip the bundle on 0.3.0-rc.1.
+- **Compiles against React 19**, which is what the 0.3 client runtime seeds in
+  the module table: `react`/`react-dom` `^19.3.1`, `@types/react` and
+  `@types/react-dom` `~19.3`. No runtime change — the seats, standard props and
+  hooks the footer uses (`sidebar.footer.action`, `useSessions`,
+  `useSessionStatus`) are unchanged.
+- Removed the unused `dsh.compatibility` manifest block; `engines.dsh` is
+  authoritative and the block still carried the old range.
+- `lib/` rebuilt from `src/`; `tsc --noEmit` is clean on the React 19 types.
+- DSH 0.2.x is no longer admitted by the range.
+
 ## 0.2.1 — 2026-12-06
 
 The list now actually opens, and the surface is finished.

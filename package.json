@@ -1,6 +1,6 @@
 {
   "name": "dsh-ui-runlist",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Sidebar running-Sessions list for DeepSeek Harness: the Sessions with work in flight or a pending human answer, behind one footer trigger in the sidebar foot.",
   "icon": "./icon.svg",
   "type": "module",
@@ -36,7 +36,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.1.1-rc.2 <0.3.0-0"
+    "dsh": "^0.3.0-rc.1"
   },
   "keywords": [
     "deepseek-harness",
@@ -68,18 +68,15 @@
     },
     "client": {
       "platform": "web"
-    },
-    "compatibility": {
-      "dsh": ">=0.1.1-rc.2 <0.3.0-0"
     }
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "~19.3",
+    "@types/react-dom": "~19.3",
     "esbuild": "^0.28.2",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   },

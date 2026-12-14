@@ -4,7 +4,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ui-runlist?cacheSeconds=3600)](https://www.npmjs.com/package/dsh-ui-runlist)
 [![license](https://img.shields.io/github/license/5alex52/dsh-ui-runlist)](LICENSE)
 [![ci](https://github.com/5alex52/dsh-ui-runlist/actions/workflows/ci.yml/badge.svg)](https://github.com/5alex52/dsh-ui-runlist/actions/workflows/ci.yml)
-[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.1.1--rc.2%20%3C0.3.0-4B5563)](https://github.com/deepseek-ai/deepseek-harness)
+[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.3.0--rc.1%20%3C0.4.0-4B5563)](https://github.com/deepseek-ai/deepseek-harness)
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
 
 
@@ -16,7 +16,7 @@ A **running-Sessions list** for the DeepSeek Harness sidebar: every Session with
 
 - **A shipped DSH.** The plugin occupies `sidebar.footer.action`, a seat every released `ui-sidebar` declares — both the npm package and the desktop application. (An earlier version bound `sidebar.running`, which exists only in some local source trees; see 0.2.0 in the changelog.)
 - Node.js 22 or newer.
-- DSH `>=0.1.1-rc.2 <0.3.0-0` (`engines.dsh`; the plugin manager checks it at install time).
+- DSH `>=0.3.0-rc.1 <0.4.0` (`engines.dsh`; the plugin manager checks it at install time).
 - Optional: [`dsh-session-timer`](https://www.npmjs.com/package/dsh-session-timer) for the per-row elapsed time.
 
 ## Install

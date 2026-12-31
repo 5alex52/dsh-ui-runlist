@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.2.3 — 2026-12-31
+
+DSH 0.4 support. `engines.dsh` is now `^0.4.0-rc.2`; the old
+`^0.3.0-rc.1` range made the plugin manager skip the bundle on
+0.4.0-rc.2 with `incompatible-version`.
+
+- No source changes: the `sidebar.footer.action` seat, the
+  `uiWorkspace.openSession` call, the `useSessions` / `useSessionStatus`
+  standard props and the Client locale service keep their shapes in 0.4.
+- Verified on 0.4.0-rc.2: the bundle loads without a skip line and the client
+  module is requested by the shell.
+- DSH 0.3.x is no longer admitted by the range.
+
 ### Added
 
 - A screenshot at the top of both READMEs (`assets/running-sessions.png`),
